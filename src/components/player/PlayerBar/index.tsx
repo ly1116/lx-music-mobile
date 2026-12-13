@@ -18,7 +18,7 @@ export default memo(({ isHome = false }: { isHome?: boolean }) => {
   const autoHidePlayBar = useSettingValue('common.autoHidePlayBar')
 
   const playerComponent = useMemo(() => (
-    <GlassCard radius={14} style={{ ...styles.container }}>
+    <GlassCard radius={16} style={{ ...styles.container }}>
       <Pic isHome={isHome} />
       <View style={styles.center}>
         <Title />
@@ -46,11 +46,11 @@ const styles = createStyle({
     alignSelf: 'stretch',
     marginLeft: 10,
     marginRight: 10,
-    marginTop: 4,
-    marginBottom: 8,
-    paddingVertical: 6,
-    paddingLeft: 6,
-    paddingRight: 4,
+    marginTop: 2,
+    marginBottom: 6,
+    paddingVertical: 7,
+    paddingLeft: 7,
+    paddingRight: 6,
     overflow: 'hidden',
     flexDirection: 'row',
     alignItems: 'center',

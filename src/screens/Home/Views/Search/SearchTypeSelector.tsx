@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ScrollView, TouchableOpacity } from 'react-native'
+import { TouchableOpacity, View } from 'react-native'
 
 import { createStyle } from '@/utils/tools'
 import { useTheme } from '@/store/theme/hook'
@@ -7,13 +7,16 @@ import { type SearchType } from '@/store/search/state'
 import { useI18n } from '@/lang'
 import Text from '@/components/common/Text'
 import { getSearchSetting } from '@/utils/data'
-import { BorderWidths } from '@/theme'
 
 const SEARCH_TYPE_LIST = [
   'music',
   'songlist',
 ] as const
 
+/**
+ * 搜索类型切换：胶囊分段控件。
+ * onPrimary 用于主色胶囊顶栏内（选中段白底、主色字）。
+ */
 export default ({ variant = 'default' }: { variant?: 'default' | 'onPrimary' }) => {
   const t = useI18n()
   const theme = useTheme()
@@ -34,57 +37,65 @@ export default ({ variant = 'default' }: { variant?: 'default' | 'onPrimary' }) 
     global.app_event.searchTypeChanged(type)
   }
 
+  const onPrimary = variant == 'onPrimary'
+
   return (
-    <ScrollView style={styles.container} keyboardShouldPersistTaps={'always'} horizontal={true}>
-      {
-        list.map(t => (
-          <TouchableOpacity style={styles.button} onPress={() => { handleTypeChange(t.id) }} key={t.id}>
-            <Text
-              style={{
-                ...styles.buttonText,
-                borderBottomColor: variant == 'onPrimary'
-                  ? (type == t.id ? '#fff' : 'transparent')
-                  : (type == t.id ? theme['c-primary'] : 'transparent'),
-              }}
-              color={variant == 'onPrimary'
-                ? (type == t.id ? '#fff' : 'rgba(255,255,255,0.72)')
-                : (type == t.id ? theme['c-primary-font'] : theme['c-font'])}
-            >{t.label}</Text>
+    <View style={{
+      ...styles.segment,
+      backgroundColor: onPrimary ? 'rgba(255,255,255,0.16)' : theme['c-primary-alpha-700'],
+    }}>
+      {list.map(item => {
+        const active = type == item.id
+        return (
+          <TouchableOpacity
+            key={item.id}
+            activeOpacity={0.7}
+            style={styles.segmentItem}
+            onPress={() => { handleTypeChange(item.id) }}
+          >
+            <View style={{
+              ...styles.segmentPill,
+              backgroundColor: active
+                ? (onPrimary ? '#fff' : theme['c-primary'])
+                : 'transparent',
+            }}>
+              <Text
+                size={13}
+                color={active
+                  ? (onPrimary ? theme['c-primary'] : '#fff')
+                  : (onPrimary ? 'rgba(255,255,255,0.85)' : theme['c-font'])}
+                style={styles.segmentText}
+              >{item.label}</Text>
+            </View>
           </TouchableOpacity>
-        ))
-      }
-    </ScrollView>
+        )
+      })}
+    </View>
   )
 }
 
 const styles = createStyle({
-  container: {
-    height: '100%',
-    flexGrow: 0,
-    flexShrink: 1,
-    // paddingLeft: 5,
-    // paddingRight: 5,
-    // backgroundColor: 'rgba(0,0,0,0.1)',
+  segment: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: 15,
+    padding: 2,
   },
-  button: {
-    // height: 38,
-    // lineHeight: 38,
-    justifyContent: 'center',
-    paddingLeft: 8,
-    paddingRight: 8,
-    // width: 80,
-    // backgroundColor: 'rgba(0,0,0,0.1)',
+  segmentItem: {
+    borderRadius: 13,
+    overflow: 'hidden',
   },
-  buttonText: {
-    // height: 38,
-    // lineHeight: 38,
+  segmentPill: {
+    paddingLeft: 12,
+    paddingRight: 12,
+    paddingTop: 4,
+    paddingBottom: 4,
+    borderRadius: 13,
+    minWidth: 46,
+    alignItems: 'center',
+  },
+  segmentText: {
+    fontWeight: '500',
     textAlign: 'center',
-    paddingLeft: 2,
-    paddingRight: 2,
-    // paddingTop: 10,
-    paddingTop: 3,
-    paddingBottom: 3,
-    borderBottomWidth: BorderWidths.normal3,
-    // width: 80,
   },
 })

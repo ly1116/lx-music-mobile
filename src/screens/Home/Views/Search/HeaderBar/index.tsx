@@ -49,8 +49,10 @@ export default forwardRef<HeaderBarType, HeaderBarProps>(({ onSourceChange, onTi
   }), [])
 
   return (
-    <View style={{ ...styles.searchBar, backgroundColor: theme['c-primary-alpha-900'], borderColor: theme['c-border-background'] }}>
-      <Icon name="search-2" size={16} color={theme['c-primary-font']} />
+    <View style={{ ...styles.searchBar, backgroundColor: theme['c-content-background'], borderColor: theme['c-border-background'] }}>
+      <View style={styles.searchIcon}>
+        <Icon name="search-2" size={16} color={theme['c-primary']} />
+      </View>
       <View style={styles.selector}>
         <SourceSelector ref={sourceSelectorRef} onSourceChange={onSourceChange} fontSize={13} center />
       </View>
@@ -75,14 +77,19 @@ const styles = createStyle({
     height: 40,
     marginLeft: 12,
     marginRight: 12,
-    marginTop: 6,
-    marginBottom: 10,
+    marginTop: 4,
+    marginBottom: 12,
     paddingLeft: 10,
-    paddingRight: 4,
+    paddingRight: 6,
     borderRadius: 20,
-    borderWidth: 0.4,
+    borderWidth: 0.5,
     zIndex: 2,
     alignItems: 'center',
+  },
+  searchIcon: {
+    width: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   selector: {
     minWidth: 60,
@@ -91,8 +98,8 @@ const styles = createStyle({
   divider: {
     width: 1,
     height: 16,
-    marginLeft: 2,
-    marginRight: 4,
+    marginLeft: 4,
+    marginRight: 6,
     backgroundColor: 'rgba(0,0,0,0.08)',
   },
   input: {

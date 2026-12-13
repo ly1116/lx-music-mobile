@@ -1,4 +1,5 @@
 import Text from '@/components/common/Text'
+import { Icon } from '@/components/common/Icon'
 import { useI18n } from '@/lang'
 import { useSettingValue } from '@/store/setting/hook'
 import { useTheme } from '@/store/theme/hook'
@@ -57,7 +58,11 @@ export default forwardRef<BlankViewType, BlankViewProps>(({ onSearch }, ref) => 
           )
         : (
             <View style={styles.welcome}>
-              <Text size={22} color={theme['c-font-label']}>{t('search__welcome')}</Text>
+              <View style={{ ...styles.welcomeIcon, backgroundColor: theme['c-primary-alpha-700'] }}>
+                <Icon name="search-2" size={34} color={theme['c-primary']} />
+              </View>
+              <Text size={17} color={theme['c-font']} style={styles.welcomeTitle}>{t('search__welcome')}</Text>
+              <Text size={12} color={theme['c-font-label']} style={styles.welcomeTip}>{t('search__welcome_tip')}</Text>
             </View>
           )
       : null
@@ -77,5 +82,20 @@ const styles = createStyle({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
+    gap: 12,
+  },
+  welcomeIcon: {
+    width: 74,
+    height: 74,
+    borderRadius: 37,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  welcomeTitle: {
+    fontWeight: '500',
+    marginTop: 4,
+  },
+  welcomeTip: {
+    marginTop: -6,
   },
 })
