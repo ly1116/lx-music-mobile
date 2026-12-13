@@ -15,11 +15,20 @@ import { createStyle } from '@/utils/tools'
 /**
  * 毛玻璃质感的悬浮胶囊底部导航（方案 C）。
  * - 整体是一张四周留白的圆角胶囊卡片，半透明主题底色 + 细描边 + 主色光晕模拟毛玻璃
- * - 四个文字项（搜索 / 歌单 / 我的 / 设置），图标在上、文字在下
+ * - 四个文字项（首页 / 歌单 / 我的 / 设置），图标在上、文字在下
  * - 选中态仅图标带浅蓝椭圆胶囊底，文字用主色
  * - 中间是凸起播放键，点击切换播放/暂停
  * - nav_top（排行榜）位置改为播放键，入口迁移到设置页
  */
+
+// 底部导航的显示覆盖：首页用 home 图标，「我的」与「设置」图标互换
+type LabelKey = Parameters<ReturnType<typeof useI18n>>[0]
+
+const DISPLAY_OVERRIDE: Record<string, { icon: string, label: LabelKey }> = {
+  nav_search: { icon: 'home', label: 'nav_home' },
+  nav_love: { icon: 'setting', label: 'nav_love' },
+  nav_setting: { icon: 'love', label: 'nav_setting' },
+}
 const BottomNav = memo(() => {
   const activeId = useNavActiveId()
   const isPlay = useIsPlay()
@@ -42,6 +51,9 @@ const BottomNav = memo(() => {
             if (menu.id == 'nav_top') return <View key={menu.id} style={styles.playSlot} />
             const active = activeId == menu.id
             const color = active ? theme['c-primary'] : theme['c-font-label']
+            const display = DISPLAY_OVERRIDE[menu.id]
+            const icon = display?.icon ?? menu.icon
+            const label = display?.label ?? menu.id
             return (
               <TouchableOpacity
                 key={menu.id}
@@ -53,9 +65,9 @@ const BottomNav = memo(() => {
                   ...styles.iconWrap,
                   backgroundColor: active ? theme['c-primary-alpha-900'] : 'transparent',
                 }}>
-                  <Icon name={menu.icon} size={19} color={color} />
+                  <Icon name={icon} size={19} color={color} />
                 </View>
-                <Text size={10} color={color} style={styles.label}>{t(menu.id)}</Text>
+                <Text size={10} color={color} style={styles.label}>{t(label)}</Text>
               </TouchableOpacity>
             )
           })}
