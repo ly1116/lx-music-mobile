@@ -6,6 +6,7 @@ import { type LayoutChangeEvent, View } from 'react-native'
 // import TipList from './components/TipList'
 // import MusicList from './components/MusicList'
 import HeaderBar, { type HeaderBarProps, type HeaderBarType } from './HeaderBar'
+import SearchTypeSelector from './SearchTypeSelector'
 import searchState, { type SearchType } from '@/store/search/state'
 import searchMusicState from '@/store/search/music/state'
 import searchSonglistState from '@/store/search/songlist/state'
@@ -99,6 +100,9 @@ export default () => {
 
   return (
     <View style={styles.container}>
+      <View style={styles.typeSelectorWrap}>
+        <SearchTypeSelector />
+      </View>
       <HeaderBar
         ref={headerBarRef}
         onSourceChange={handleSourceChange}
@@ -119,6 +123,11 @@ const styles = createStyle({
   container: {
     width: '100%',
     flex: 1,
+  },
+  typeSelectorWrap: {
+    alignItems: 'center',
+    paddingTop: 8,
+    paddingBottom: 2,
   },
   content: {
     flex: 1,
