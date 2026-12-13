@@ -127,6 +127,8 @@ android {
     }
     signingConfigs {
         release {
+            // release 包必须使用正式 keystore 签名，禁止静默回退到 debug 签名：
+            // 用 debug 签名产出的 release 包在系统里等同于"未正式签名"，且无法覆盖已安装的正式版。
             if (project.hasProperty('MYAPP_UPLOAD_STORE_FILE')) {
                 storeFile file(MYAPP_UPLOAD_STORE_FILE)
                 storePassword MYAPP_UPLOAD_STORE_PASSWORD
@@ -134,21 +136,17 @@ android {
                 keyPassword MYAPP_UPLOAD_KEY_PASSWORD
             } else {
                 def keystorePropertiesFile = rootProject.file("keystore.properties")
-                def keystoreProperties = new Properties()
-                if (keystorePropertiesFile.exists()) {
-                    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
-
-                    storeFile file(keystoreProperties['storeFile'])
-                    storePassword keystoreProperties['storePassword']
-                    keyAlias keystoreProperties['keyAlias']
-                    keyPassword keystoreProperties['keyPassword']
-                } else {
-                    // 无签名配置（fork / 云端 debug 构建）时回退到 debug 签名
-                    storeFile file('debug.keystore')
-                    storePassword 'android'
-                    keyAlias 'androiddebugkey'
-                    keyPassword 'android'
+                if (!keystorePropertiesFile.exists()) {
+                    throw new GradleException(
+                        'Release build requires a signing keystore. Provide -PMYAPP_UPLOAD_* properties ' +
+                        '(CI) or create android/keystore.properties (local). Debug builds are unaffected.')
                 }
+                def keystoreProperties = new Properties()
+                keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+                storeFile rootProject.file(keystoreProperties['storeFile'])
+                storePassword keystoreProperties['storePassword']
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
             }
         }
         debug {
@@ -163,12 +161,8 @@ android {
             signingConfig signingConfigs.debug
         }
         release {
-            // Caution! In production, you need to generate your own keystore file.
-            // see https://reactnative.dev/docs/signed-apk-android.
-            signingConfig signingConfigs.debug
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
-
             signingConfig signingConfigs.release
         }
     }
