@@ -313,6 +313,42 @@ const defaultThemes = [
       'c-badge-tertiary': '#f472b6',
     },
   },
+  {
+    id: 'qqmusic',
+    name: 'QQ音乐蓝',
+    isDark: false,
+    config: {
+      primary: 'rgb(16, 183, 245)',
+      font: 'rgb(28, 34, 45)',
+      'c-app-background': 'var(c-primary-light-600-alpha-500)',
+      'c-main-background': 'rgba(246, 249, 252, 1)',
+      'bg-image': '',
+      'bg-image-position': 'center',
+      'bg-image-size': 'cover',
+
+      'c-badge-primary': 'var(c-primary)',
+      'c-badge-secondary': '#ff7d45',
+      'c-badge-tertiary': '#7c6df2',
+    },
+  },
+  {
+    id: 'qqmusic_dark',
+    name: 'QQ音乐暗夜蓝',
+    isDark: true,
+    config: {
+      primary: 'rgb(58, 172, 255)',
+      font: 'rgb(242, 246, 252)',
+      'c-app-background': 'rgba(7, 12, 22, 0.72)',
+      'c-main-background': 'rgba(15, 21, 34, 0.96)',
+      'bg-image': '',
+      'bg-image-position': 'center',
+      'bg-image-size': 'cover',
+
+      'c-badge-primary': 'var(c-primary-light-300)',
+      'c-badge-secondary': '#ff9166',
+      'c-badge-tertiary': '#9c8dff',
+    },
+  },
 ]
 
 const themes = defaultThemes.map(({ config: { primary, font, ...extInfo }, ...themeInfo }) => {

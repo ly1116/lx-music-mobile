@@ -1,5 +1,5 @@
 import { useCallback, useRef, forwardRef, useImperativeHandle, useState } from 'react'
-// import { StyleSheet } from 'react-native'
+import type { StyleProp, TextStyle } from 'react-native'
 import Input, { type InputType, type InputProps } from '@/components/common/Input'
 
 export interface SearchInputProps {
@@ -7,6 +7,7 @@ export interface SearchInputProps {
   onSubmit: (text: string) => void
   onBlur: () => void
   onTouchStart: () => void
+  style?: StyleProp<TextStyle>
 }
 
 export interface SearchInputType {
@@ -16,7 +17,7 @@ export interface SearchInputType {
   blur: () => void
 }
 
-export default forwardRef<SearchInputType, SearchInputProps>(({ onChangeText, onSubmit, onBlur, onTouchStart }, ref) => {
+export default forwardRef<SearchInputType, SearchInputProps>(({ onChangeText, onSubmit, onBlur, onTouchStart, style }, ref) => {
   // const theme = useTheme()
   const [text, setText] = useState('')
   const inputRef = useRef<InputType>(null)
@@ -54,7 +55,8 @@ export default forwardRef<SearchInputType, SearchInputProps>(({ onChangeText, on
   return (
     <Input
       ref={inputRef}
-      placeholder="Search for something..."
+      placeholder="搜索歌曲、歌手、歌单..."
+      style={style}
       value={text}
       onChangeText={handleChangeText}
       // style={{ ...styles.input, backgroundColor: theme['c-primary-input-background'] }}

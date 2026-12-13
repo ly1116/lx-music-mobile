@@ -21,8 +21,8 @@ const styles = createStyle({
     // padding: 10,
   },
   header: {
-    paddingTop: 40,
-    paddingBottom: 50,
+    paddingTop: 32,
+    paddingBottom: 36,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
@@ -30,6 +30,8 @@ const styles = createStyle({
   headerText: {
     textAlign: 'center',
     marginLeft: 16,
+    color: '#fff',
+    fontWeight: '600',
   },
   menus: {
     flex: 1,
@@ -40,10 +42,15 @@ const styles = createStyle({
   },
   menuItem: {
     flexDirection: 'row',
+    marginTop: 3,
+    marginBottom: 3,
+    marginLeft: 12,
+    marginRight: 12,
     paddingTop: 13,
     paddingBottom: 13,
-    paddingLeft: 25,
-    paddingRight: 25,
+    paddingLeft: 16,
+    paddingRight: 16,
+    borderRadius: 10,
     alignItems: 'center',
     // backgroundColor: 'rgba(0, 0, 0, 0.2)',
   },
@@ -61,10 +68,10 @@ const Header = () => {
   const theme = useTheme()
   const statusBarHeight = useStatusbarHeight()
   return (
-    <View style={{ paddingTop: statusBarHeight, backgroundColor: theme['c-primary-light-700-alpha-500'] }}>
+    <View style={{ paddingTop: statusBarHeight, backgroundColor: theme['c-primary'] }}>
       <View style={styles.header}>
-        <Icon name="logo" color={theme['c-primary-dark-100-alpha-300']} size={28} />
-        <Text style={styles.headerText} size={28} color={theme['c-primary-dark-100-alpha-300']}>LX Music</Text>
+        <Icon name="logo" color="#fff" size={28} />
+        <Text style={styles.headerText} size={24} color="#fff">LX Music</Text>
       </View>
     </View>
   )
@@ -82,9 +89,9 @@ const MenuItem = ({ id, icon, onPress }: {
   const theme = useTheme()
 
   return activeId == id
-    ? <View style={styles.menuItem}>
+    ? <View style={{ ...styles.menuItem, backgroundColor: theme['c-primary-alpha-900'] }}>
         <View style={styles.iconContent}>
-          <Icon name={icon} size={20} color={theme['c-primary-font-active']} />
+          <Icon name={icon} size={20} color={theme['c-primary-font']} />
         </View>
         <Text style={styles.text} color={theme['c-primary-font']}>{t(id)}</Text>
       </View>

@@ -14,7 +14,7 @@ import { type InitState as CommonState } from '@/store/common/state'
 import SearchTypeSelector from '@/screens/Home/Views/Search/SearchTypeSelector'
 
 const headerComponents: Partial<Record<CommonState['navActiveId'], React.ReactNode>> = {
-  nav_search: <SearchTypeSelector />,
+  nav_search: <SearchTypeSelector variant="default" />,
 }
 
 const HEADER_HEIGHT = _HEADER_HEIGHT * 0.8

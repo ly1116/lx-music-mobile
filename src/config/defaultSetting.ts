@@ -1,6 +1,7 @@
 const defaultSetting: LX.AppSetting = {
-  version: '2.2',
+  version: '2.3',
   'common.isAutoTheme': false,
+  'common.carMode': 'auto',
   'common.langId': null,
   'common.apiSource': '',
   'common.sourceNameType': 'alias',
@@ -76,9 +77,9 @@ const defaultSetting: LX.AppSetting = {
   'sync.enable': false,
 
   // 'theme.id': 'blue_plus',
-  'theme.id': 'neon',
-  'theme.lightId': 'neon',
-  'theme.darkId': 'neon',
+  'theme.id': 'qqmusic',
+  'theme.lightId': 'qqmusic',
+  'theme.darkId': 'qqmusic_dark',
   'theme.hideBgDark': false,
   'theme.dynamicBg': false,
   'theme.fontShadow': false,

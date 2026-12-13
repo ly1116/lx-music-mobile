@@ -18,10 +18,10 @@ export default memo(({ isHome = false }: { isHome?: boolean }) => {
   const autoHidePlayBar = useSettingValue('common.autoHidePlayBar')
 
   const playerComponent = useMemo(() => (
-    <GlassCard radius={0} style={{ ...styles.container }}>
+    <GlassCard radius={14} style={{ ...styles.container }}>
       <Pic isHome={isHome} />
       <View style={styles.center}>
-        <Title isHome={isHome} />
+        <Title />
         {/* <View style={{ ...styles.row, justifyContent: 'space-between' }}>
           <PlayTime />
         </View> */}
@@ -41,21 +41,24 @@ export default memo(({ isHome = false }: { isHome?: boolean }) => {
 
 const styles = createStyle({
   container: {
-    width: '100%',
-    // height: 100,
-    // paddingTop: progressContentPadding,
-    // marginTop: -progressContentPadding,
-    // backgroundColor: 'rgba(0, 0, 0, .1)',
-    // borderTopWidth: BorderWidths.normal2,
-    paddingVertical: 5,
-    paddingLeft: 5,
-    // backgroundColor: AppColors.primary,
-    // backgroundColor: 'red',
-    borderTopLeftRadius: 6,
-    borderTopRightRadius: 6,
+    flexGrow: 0,
+    flexShrink: 0,
+    alignSelf: 'stretch',
+    marginLeft: 10,
+    marginRight: 10,
+    marginTop: 4,
+    marginBottom: 8,
+    paddingVertical: 6,
+    paddingLeft: 6,
+    paddingRight: 4,
+    overflow: 'hidden',
     flexDirection: 'row',
     alignItems: 'center',
-    elevation: 10,
+    elevation: 8,
+    shadowColor: 'rgba(0,0,0,0.12)',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.12,
+    shadowRadius: 8,
   },
   left: {
     // borderRadius: 3,

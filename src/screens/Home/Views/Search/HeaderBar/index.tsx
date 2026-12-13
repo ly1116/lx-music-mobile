@@ -1,13 +1,11 @@
 import { useRef, forwardRef, useImperativeHandle } from 'react'
 import { View } from 'react-native'
 
-// import music from '@/utils/musicSdk'
-import { BorderWidths } from '@/theme'
-// import InsetShadow from 'react-native-inset-shadow'
 import SourceSelector, {
   type SourceSelectorType as _SourceSelectorType,
   type SourceSelectorProps as _SourceSelectorProps,
 } from '@/components/SourceSelector'
+import { Icon } from '@/components/common/Icon'
 import SearchInput, { type SearchInputType, type SearchInputProps } from './SearchInput'
 import { createStyle } from '@/utils/tools'
 import { useTheme } from '@/store/theme/hook'
@@ -50,19 +48,23 @@ export default forwardRef<HeaderBarType, HeaderBarProps>(({ onSourceChange, onTi
     },
   }), [])
 
-
   return (
-    <View style={{ ...styles.searchBar, borderBottomColor: theme['c-border-background'] }}>
+    <View style={{ ...styles.searchBar, backgroundColor: theme['c-primary-alpha-900'], borderColor: theme['c-border-background'] }}>
+      <Icon name="search-2" size={16} color={theme['c-primary-font']} />
       <View style={styles.selector}>
-        <SourceSelector ref={sourceSelectorRef} onSourceChange={onSourceChange} center />
+        <SourceSelector ref={sourceSelectorRef} onSourceChange={onSourceChange} fontSize={13} center />
       </View>
-      <SearchInput
-        ref={searchInputRef}
-        onChangeText={onTipSearch}
-        onSubmit={onSearch}
-        onBlur={onHideTipList}
-        onTouchStart={onShowTipList}
-      />
+      <View style={styles.divider} />
+      <View style={styles.input}>
+        <SearchInput
+          ref={searchInputRef}
+          style={styles.inputText}
+          onChangeText={onTipSearch}
+          onSubmit={onSearch}
+          onBlur={onHideTipList}
+          onTouchStart={onShowTipList}
+        />
+      </View>
     </View>
   )
 })
@@ -70,12 +72,35 @@ export default forwardRef<HeaderBarType, HeaderBarProps>(({ onSourceChange, onTi
 const styles = createStyle({
   searchBar: {
     flexDirection: 'row',
-    height: 38,
+    height: 40,
+    marginLeft: 12,
+    marginRight: 12,
+    marginTop: 6,
+    marginBottom: 10,
+    paddingLeft: 10,
+    paddingRight: 4,
+    borderRadius: 20,
+    borderWidth: 0.4,
     zIndex: 2,
-    paddingRight: 10,
-    borderBottomWidth: BorderWidths.normal,
+    alignItems: 'center',
   },
   selector: {
-    // width: 86,
+    minWidth: 60,
+    maxWidth: 90,
+  },
+  divider: {
+    width: 1,
+    height: 16,
+    marginLeft: 2,
+    marginRight: 4,
+    backgroundColor: 'rgba(0,0,0,0.08)',
+  },
+  input: {
+    flexGrow: 1,
+    flexShrink: 1,
+  },
+  inputText: {
+    height: 38,
+    fontSize: 14,
   },
 })

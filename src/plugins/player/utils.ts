@@ -252,9 +252,11 @@ export const updateOptions = async(options = {
   // Whether the player should stop running when the app is closed on Android
   // stopWithApp: true,
 
+  // 车机/耳机常用：快进、快退、语音播放指令
+  forwardJumpInterval: 15,
+  backwardJumpInterval: 15,
+
   // An array of media controls capabilities
-  // Can contain CAPABILITY_PLAY, CAPABILITY_PAUSE, CAPABILITY_STOP, CAPABILITY_SEEK_TO,
-  // CAPABILITY_SKIP_TO_NEXT, CAPABILITY_SKIP_TO_PREVIOUS, CAPABILITY_SET_RATING
   capabilities: [
     Capability.Play,
     Capability.Pause,
@@ -262,6 +264,8 @@ export const updateOptions = async(options = {
     Capability.SeekTo,
     Capability.SkipToNext,
     Capability.SkipToPrevious,
+    Capability.JumpForward,
+    Capability.JumpBackward,
   ],
 
   notificationCapabilities: [
@@ -270,6 +274,8 @@ export const updateOptions = async(options = {
     Capability.Stop,
     Capability.SkipToNext,
     Capability.SkipToPrevious,
+    Capability.JumpForward,
+    Capability.JumpBackward,
   ],
 
   // // An array of capabilities that will show up when the notification is in the compact form on Android

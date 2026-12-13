@@ -2,10 +2,10 @@ import { useEffect, useMemo, useState } from 'react'
 import { ScrollView, TouchableOpacity } from 'react-native'
 
 import { createStyle } from '@/utils/tools'
+import { useTheme } from '@/store/theme/hook'
 import { type SearchType } from '@/store/search/state'
 import { useI18n } from '@/lang'
 import Text from '@/components/common/Text'
-import { useTheme } from '@/store/theme/hook'
 import { getSearchSetting } from '@/utils/data'
 import { BorderWidths } from '@/theme'
 
@@ -14,7 +14,7 @@ const SEARCH_TYPE_LIST = [
   'songlist',
 ] as const
 
-export default () => {
+export default ({ variant = 'default' }: { variant?: 'default' | 'onPrimary' }) => {
   const t = useI18n()
   const theme = useTheme()
   const [type, setType] = useState<SearchType>('music')
@@ -39,7 +39,17 @@ export default () => {
       {
         list.map(t => (
           <TouchableOpacity style={styles.button} onPress={() => { handleTypeChange(t.id) }} key={t.id}>
-            <Text style={{ ...styles.buttonText, borderBottomColor: type == t.id ? theme['c-primary-background-active'] : 'transparent' }} color={type == t.id ? theme['c-primary-font-active'] : theme['c-font']}>{t.label}</Text>
+            <Text
+              style={{
+                ...styles.buttonText,
+                borderBottomColor: variant == 'onPrimary'
+                  ? (type == t.id ? '#fff' : 'transparent')
+                  : (type == t.id ? theme['c-primary'] : 'transparent'),
+              }}
+              color={variant == 'onPrimary'
+                ? (type == t.id ? '#fff' : 'rgba(255,255,255,0.72)')
+                : (type == t.id ? theme['c-primary-font'] : theme['c-font'])}
+            >{t.label}</Text>
           </TouchableOpacity>
         ))
       }

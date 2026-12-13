@@ -29,8 +29,8 @@ export default ({ style, radius = 16, children, ...rest }: GlassCardProps) => {
         styles.card,
         {
           borderRadius: radius,
-          backgroundColor: theme['c-primary-alpha-700'] ?? 'rgba(255, 255, 255, 0.12)',
-          borderColor: theme['c-primary-alpha-400'] ?? 'rgba(255, 255, 255, 0.18)',
+          backgroundColor: theme['c-content-background'],
+          borderColor: theme['c-border-background'],
         },
         style,
       ]}

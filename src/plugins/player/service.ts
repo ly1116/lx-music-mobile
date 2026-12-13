@@ -76,6 +76,17 @@ const registerPlaybackService = async() => {
     global.app_event.setProgress(position as number)
   })
 
+  // 车机方向盘/媒体中心常用的快进、快退按键
+  TrackPlayer.addEventListener(TPEvent.RemoteJumpForward, async() => {
+    const position = await TrackPlayer.getPosition()
+    global.app_event.setProgress(position + 15)
+  })
+
+  TrackPlayer.addEventListener(TPEvent.RemoteJumpBackward, async() => {
+    const position = await TrackPlayer.getPosition()
+    global.app_event.setProgress(Math.max(0, position - 15))
+  })
+
   TrackPlayer.addEventListener(TPEvent.PlaybackState, async info => {
     if (global.lx.gettingUrlId || isTempId()) return
     // let currentIsPlaying = false

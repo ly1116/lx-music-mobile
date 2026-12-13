@@ -47,6 +47,11 @@ declare global {
       'common.drawerLayoutPosition': 'left' | 'right'
 
       /**
+       * 车载模式：自动跟随横竖屏 / 强制横屏车载布局 / 强制关闭
+       */
+      'common.carMode': 'auto' | 'on' | 'off'
+
+      /**
        * 启用首页滑动
        */
       'common.homePageScroll': boolean

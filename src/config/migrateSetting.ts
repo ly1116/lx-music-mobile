@@ -56,5 +56,15 @@ export const migrateSetting = (setting: any): Partial<LX.AppSetting> => {
   if (setting.version == '2.1') {
     if (setting['player.isEnableAudioOffload']) setting['player.isEnableAudioOffload'] = false
   }
+  if (compareVer(setting.version as string, '2.3') < 0) {
+    setting.version = '2.3'
+    setting['common.carMode'] ??= 'auto'
+    // 从旧版本升级时迁移到 QQ 音乐风格主题（保留用户自定义主题）
+    if (!setting['theme.id'] || !String(setting['theme.id']).startsWith('user_')) {
+      setting['theme.id'] = 'qqmusic'
+      setting['theme.lightId'] = 'qqmusic'
+      setting['theme.darkId'] = 'qqmusic_dark'
+    }
+  }
   return setting
 }
